@@ -95,6 +95,11 @@ Test stdout and suite properties are excluded. A passing report produces a brief
 
 ## CLI
 
+For an offline terminal reference, open the [section 1 manual](docs/junit2context.1)
+from a checkout with `man -l docs/junit2context.1` (Linux with man-db), or
+`mandoc docs/junit2context.1 | less` on systems with mandoc. The manual is not
+installed by the Python package.
+
 ```text
 junit2context report.xml [report2.xml ...] [--format markdown|json]
               [--max-chars 12000] [--max-detail-chars 2000]

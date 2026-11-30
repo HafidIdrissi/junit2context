@@ -189,6 +189,13 @@ JUnit XML differs across tools and versions. A useful compatibility contribution
 
 Keep fixture provenance clear. A passing synthetic fixture does not establish compatibility with every real report from that runner. Do not add a runtime-specific adapter unless a fixture demonstrates why the common JUnit parser cannot handle the case.
 
+## Keep the CLI manual in sync
+
+When changing CLI behavior, compare `.venv/bin/junit2context --help` with the
+options and defaults in [the manual](docs/junit2context.1). Check its examples
+and exit statuses against the bundled fixtures, then preview the page using
+the command in the README. Keep it hand-written; no generator is needed.
+
 ## Send a pull request
 
 - Keep the change focused and explain the behavior it improves.
