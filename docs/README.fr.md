@@ -36,6 +36,7 @@ PYTHONPATH=src python3 -m junit2context examples/pytest.xml
 ```
 
 L'installation utilise actuellement le dépôt Git ; aucune version n'est encore publiée sur PyPI.
+En cas de problème, consultez le [guide de dépannage de l’installation](INSTALLATION.md) (en anglais).
 
 Relisez `failures.md` avant de le partager. Vous pouvez ensuite demander à votre assistant :
 
