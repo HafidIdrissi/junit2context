@@ -83,6 +83,8 @@ Read `failures.md`, then give it to your preferred assistant with a request such
 
 > Explain the likely causes of these failures. Inspect the relevant code before proposing a fix, and suggest the smallest useful verification.
 
+For a triage workflow, see [when to use the brief and when to return to the original report](docs/DEBUGGING_WITH_REPORTS.md).
+
 ## What goes into the brief?
 
 - Failed test names, suite and class context, and available failure details.
