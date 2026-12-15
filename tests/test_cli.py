@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -209,6 +210,20 @@ class CliTests(unittest.TestCase):
         output = self.root / "brief.md"
         output.write_text("old", encoding="utf-8")
         code, out, err = self.run_cli(self.report, "-o", output)
+        self.assertEqual((code, out, err), (0, "", ""))
+        self.assertIn("failed", output.read_text(encoding="utf-8"))
+        self.assertEqual(list(self.root.glob("*.tmp")), [])
+
+    @unittest.skipUnless(hasattr(os, "pathconf"), "requires filesystem name limit")
+    def test_write_output_with_maximum_length_basename(self):
+        limit = os.pathconf(self.root, "PC_NAME_MAX")
+        if not 16 <= limit <= 1024:
+            self.skipTest("filesystem has no practical basename limit")
+        output = self.root / ("x" * (limit - 3) + ".md")
+        output.write_text("old", encoding="utf-8")
+
+        code, out, err = self.run_cli(self.report, "-o", output)
+
         self.assertEqual((code, out, err), (0, "", ""))
         self.assertIn("failed", output.read_text(encoding="utf-8"))
         self.assertEqual(list(self.root.glob("*.tmp")), [])
