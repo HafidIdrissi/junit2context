@@ -178,6 +178,22 @@ Check the [roadmap](docs/ROADMAP.md) for starting points. Before undertaking a l
 
 For a bug report, include the command, Python version, expected behavior, actual behavior, and a small synthetic XML example. Do not upload private CI reports or credentials. For security issues, follow [SECURITY.md](SECURITY.md).
 
+## Keep the READMEs in sync
+
+When changing a shared fact in the [English README](README.md), check the
+[French README](docs/README.fr.md) in the same pull request. The wording and
+section order can differ. Compare:
+
+- Supported Python versions and installation sources, including PyPI availability.
+- CLI options, defaults, limits, and exit statuses.
+- Privacy limits, including the need to review output after redaction.
+- Demo counts against the regenerated demo and example brief.
+
+In the pull request, note whether you updated the French README, no shared facts
+changed, or the French update still needs review. If review is needed, name the
+affected section and the facts to check. Run `python3 scripts/check_local_links.py`
+when changing local links.
+
 ## Add a runner fixture
 
 JUnit XML differs across tools and versions. A useful compatibility contribution contains:
