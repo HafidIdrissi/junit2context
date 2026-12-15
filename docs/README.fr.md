@@ -35,7 +35,16 @@ Sans installation, depuis le dépôt :
 PYTHONPATH=src python3 -m junit2context examples/pytest.xml
 ```
 
+Si vous utilisez déjà [pipx](https://pipx.pypa.io/), vous pouvez installer le programme
+dans un environnement isolé :
+
+```bash
+pipx install git+https://github.com/HafidIdrissi/junit2context.git
+```
+
 L'installation utilise actuellement le dépôt Git ; aucune version n'est encore publiée sur PyPI.
+Pour vérifier les fichiers téléchargés depuis une version publiée qui fournit des
+sommes de contrôle, consultez le [guide de vérification SHA-256](RELEASE_CHECKSUMS.md).
 
 Relisez `failures.md` avant de le partager. Vous pouvez ensuite demander à votre assistant :
 
