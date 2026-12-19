@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="3" failures="2" errors="0">
+  <testsuite name="packing.test.js" errors="0" failures="2" skipped="0" tests="3">
+    <testcase classname="parcel sizes" name="packs 2 items into 3 slots">
+      <failure>expect(received).toBe(expected) // Object.is equality
+
+Expected: 3
+Received: 2</failure>
+    </testcase>
+    <testcase classname="parcel sizes" name="packs 5 items into 8 slots">
+      <failure>expect(received).toBe(expected) // Object.is equality
+
+Expected: 8
+Received: 5</failure>
+    </testcase>
+    <testcase classname="parcel sizes" name="packs 7 items into 7 slots">
+    </testcase>
+  </testsuite>
+</testsuites>

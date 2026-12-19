@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "jest-junit": {
+    "outputDirectory": ".",
+    "outputName": "report.xml",
+    "suiteNameTemplate": "{filename}",
+    "classNameTemplate": "{classname}",
+    "titleTemplate": "{title}",
+    "noStackTrace": "true"
+  }
+}
