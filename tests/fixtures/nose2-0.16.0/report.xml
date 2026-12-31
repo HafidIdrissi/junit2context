@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="nose2-junit" errors="1" failures="1" skipped="1" tests="4">
+  <testcase classname="sample_tests.LabelTests" name="test_prints_in_color">
+    <skipped message="test skipped: needs a color printer">needs a color printer</skipped>
+    <system-out />
+  </testcase>
+  <testcase classname="sample_tests.LabelTests" name="test_prints_the_postcode">
+    <failure message="test failure">Traceback (most recent call last):
+  File "sample_tests.py", line 19, in test_prints_the_postcode
+    self.assertEqual("AB1 2CE", "AB1 2CD")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'AB1 2CE' != 'AB1 2CD'
+- AB1 2CE
+?       ^
++ AB1 2CD
+?       ^
+
+</failure>
+    <system-out>printer: WARNING: logged label note</system-out>
+  </testcase>
+  <testcase classname="sample_tests.LabelTests" name="test_prints_the_sender">
+    <system-out>printer: WARNING: logged sender note</system-out>
+  </testcase>
+  <testcase classname="sample_tests.ScaleTests" name="test_weighs_a_parcel">
+    <error message="test failure">Traceback (most recent call last):
+  File "sample_tests.py", line 9, in setUp
+    raise RuntimeError("scale is not calibrated")
+RuntimeError: scale is not calibrated
+</error>
+    <system-out />
+  </testcase>
+</testsuite>
