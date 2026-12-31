@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="2" failures="1" errors="0" skipped="0">
+  <testsuite name="Local checkout" tests="2" failures="1" errors="0" skipped="0">
+    <properties>
+      <property name="specId" value="0"/>
+      <property name="suiteName" value="Local checkout"/>
+      <property name="capabilities" value="chrome-headless-shell.159_0_8154_6.linux"/>
+      <property name="file" value="file://./page.spec.js"/>
+    </properties>
+    <testcase classname="local-page.Local_checkout" name="opens the checkout page">
+      <system-out><![CDATA[
+COMMAND: GET /session/SESSION/title - {}
+RESULT: {}
+]]></system-out>
+    </testcase>
+    <testcase classname="local-page.Local_checkout" name="shows the completed state">
+      <failure message="Expected values to be strictly equal:&#xA;+ actual - expected&#xA;&#xA;+ 'Processing'&#xA;- 'Complete'&#xA;      &#xA;      actual expected&#xA;      &#xA;      'ProcessingComplete'&#xA;      "/>
+      <system-out><![CDATA[
+COMMAND: POST /session/SESSION/elements - {"using":"css selector","value":"h1"}
+RESULT: {"using":"css selector","value":"h1"}
+COMMAND: GET /session/SESSION/element/ELEMENT/text - {}
+RESULT: {}
+COMMAND: DELETE /session/SESSION - {}
+RESULT: {}
+]]></system-out>
+      <system-err><![CDATA[
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'Processing'
+- 'Complete'
+
+    at Context.<anonymous> (page.spec.js:13:16)
+]]></system-err>
+    </testcase>
+  </testsuite>
+</testsuites>
