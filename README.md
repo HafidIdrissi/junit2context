@@ -45,6 +45,8 @@ pipx install git+https://github.com/HafidIdrissi/junit2context.git
 ```
 
 Installation currently uses this Git repository; there is no PyPI release yet.
+See [installation troubleshooting](docs/INSTALLATION.md) if Python or the shell
+cannot find the command.
 For release download files with a checksum manifest, see
 [SHA-256 verification](docs/RELEASE_CHECKSUMS.md).
 
