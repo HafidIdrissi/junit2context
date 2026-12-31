@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="Mocha Tests" tests="4" failures="1">
+  <testsuite name="Root Suite" tests="0" failures="0">
+  </testsuite>
+  <testsuite name="parcels" tests="1" file="parcels.test.js" failures="0">
+    <testcase name="parcels has a label" classname="has a label">
+    </testcase>
+  </testsuite>
+  <testsuite name="on the scale" tests="3" file="parcels.test.js" failures="1">
+    <testcase name="parcels on the scale &quot;before each&quot; hook: calibrate for &quot;weighs a small parcel&quot;" classname="&quot;before each&quot; hook: calibrate for &quot;weighs a small parcel&quot;">
+      <failure message="scale is not calibrated" type="Error">Error: scale is not calibrated
+    at Context.calibrate (parcels.test.js:12:13)
+    at process.processImmediate (node:internal/timers:574:21)</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
