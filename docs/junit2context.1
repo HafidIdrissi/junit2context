@@ -1,0 +1,89 @@
+.TH JUNIT2CONTEXT 1 "November 30, 2026"
+.SH NAME
+junit2context \- turn JUnit XML failures into a local Markdown or JSON brief
+.SH SYNOPSIS
+.B junit2context
+.RI [ options ]
+.I report.xml
+.RI [ report.xml " ...]"
+.SH DESCRIPTION
+Read one or more UTF-8 JUnit XML reports and write a UTF-8 brief
+to standard output.
+Repeated failures are reported once; both test failures and test errors count.
+The command reads reports, not test programs, and does not run tests
+or contact a service.
+.SH OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Print usage and exit.
+.TP
+.B \-\-version
+Print the version and exit.
+.TP
+.BI \-\-format " markdown|json"
+Select the output format (default: markdown).
+JSON contains every unique failure, subject to the per-field limits below;
+there is no total JSON character budget.
+.TP
+.BI \-\-max\-chars " N"
+Limit the entire Markdown brief, including omission notices, to N characters
+(default: 12000; minimum: 128).
+Only complete failure entries are included.
+Using this option with JSON is an error.
+.TP
+.BI \-\-max\-detail\-chars " N"
+Retain at most N characters of redacted traceback detail per failure, taken
+from its beginning and end (default: 2000). A truncation notice is additional.
+N must be positive; applies to both formats.
+.TP
+.BI \-\-max\-message\-chars " N"
+Like the detail limit, but for the redacted failure message (default: 500).
+.TP
+.BI \-\-max\-file\-bytes " N"
+Reject input reports larger than N bytes each (default: 10000000).
+N must be positive.
+.TP
+.BI "\-o " PATH ", \-\-output " PATH
+Write the completed brief to a temporary file in the destination directory,
+then atomically replace PATH.
+An output path resolving to an input report is rejected.
+.TP
+.B \-\-fail\-on\-failures
+After writing valid output, return status 1 instead of 0 if any failures or
+errors were found.
+.SH EXIT STATUS
+.TP
+.B 0
+Success. Without
+.BR \-\-fail\-on\-failures ,
+a valid report with failing tests still returns 0.
+.TP
+.B 1
+Valid report with failures or errors, and
+.B \-\-fail\-on\-failures
+was requested.
+.TP
+.B 2
+Invalid arguments, unreadable or invalid input, or an output error.
+.SH EXAMPLES
+From a checkout, summarize the bundled reports on standard output:
+.PP
+.nf
+junit2context examples/pytest.xml examples/vitest.xml
+.fi
+.PP
+Save their failures as JSON for a script:
+.PP
+.nf
+junit2context \-\-format json \-o failures.json examples/pytest.xml examples/vitest.xml
+.fi
+.PP
+Write a short brief before returning the status of the failure check:
+.PP
+.nf
+junit2context \-\-max\-chars 600 \-\-fail\-on\-failures examples/pytest.xml
+.fi
+.SH PRIVACY
+Reports are processed locally. Common secret patterns are masked, but
+redaction is a heuristic: test names, paths, messages and tracebacks may
+still contain sensitive information. Review the output before sharing it.
