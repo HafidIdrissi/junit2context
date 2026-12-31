@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="sample_tests.ParityTests" tests="3" file="sample_tests.py" failures="2" errors="0" skipped="1">
+    <testcase classname="sample_tests.ParityTests" name="test_even (value=3)" file="sample_tests.py" line="7">
+      <failure type="AssertionError" message="1 != 0 : 3 must be even">Traceback (most recent call last):
+  File "sample_tests.py", line 10, in test_even
+    self.assertEqual(value % 2, 0, f"{value} must be even")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 3 must be even
+</failure>
+    </testcase>
+    <testcase classname="sample_tests.ParityTests" name="test_even (value=5)" file="sample_tests.py" line="7">
+      <failure type="AssertionError" message="1 != 0 : 5 must be even">Traceback (most recent call last):
+  File "sample_tests.py", line 10, in test_even
+    self.assertEqual(value % 2, 0, f"{value} must be even")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 5 must be even
+</failure>
+    </testcase>
+    <testcase classname="sample_tests.ParityTests" name="test_skipped" file="sample_tests.py" line="12">
+      <skipped type="skip" message="synthetic skip" />
+    </testcase>
+  </testsuite>
+</testsuites>
