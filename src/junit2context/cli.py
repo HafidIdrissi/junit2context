@@ -51,7 +51,7 @@ def _write_output(path: Path, content: str) -> None:
     temporary = None
     try:
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n",
-                                         dir=path.parent, prefix=f".{path.name}.",
+                                         dir=path.parent, prefix=".brief-",
                                          suffix=".tmp", delete=False) as stream:
             temporary = Path(stream.name)
             stream.write(content)
