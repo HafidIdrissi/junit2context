@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="Parcels" tests="3" errors="0" failures="1" skipped="1">
+  <testcase classname="Parcels" name="Label Shows The Postcode">
+    <failure message="The label is wrong: Ada Example&#10;AB1 2CE != Ada Example&#10;AB1 2CD" type="AssertionError" />
+  </testcase>
+  <testcase classname="Parcels" name="Label Shows The Sender">
+</testcase>
+  <testcase classname="Parcels" name="Label Is Printed In Color">
+    <skipped message="needs a color printer" type="SkipExecution" />
+  </testcase>
+  <properties>
+    <property name="Documentation" value="Synthetic parcel checks: a failure, a pass and a skip." />
+  </properties>
+</testsuite>
